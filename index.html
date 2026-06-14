@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amada Yanith ❤️ Alex ❤️ Yanith</title>
+    <style>
+        /* CSS Unificado y Mejorado */
+        body {
+            background: linear-gradient(135deg, #fffafd 0%, #faeef1 100%);
+            color: #d6336c;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Contenedor Principal (Carta de Amor) */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(214, 51, 108, 0.1);
+            width: 90%;
+            max-width: 450px;
+            border: 2px solid #ffd1dc;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Títulos y Texto */
+        h1 { font-size: 2.2rem; color: #b01a50; margin-bottom: 5px; font-weight: normal; }
+        .subtitle { font-size: 1.2rem; color: #d6336c; font-style: italic; margin-bottom: 20px; }
+        p { line-height: 1.6; margin: 15px 0; }
+
+        /* Sección de Galería */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .gallery-item {
+            background: #eee;
+            aspect-ratio: 1; /* Cuadrado */
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px dashed #d6336c;
+            color: #880e4f;
+            font-size: 0.9rem;
+        }
+
+        /* Botón Especial */
+        button {
+            padding: 18px 35px;
+            background: linear-gradient(45deg, #d6336c, #b01a50);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(214, 51, 108, 0.3);
+            display: block;
+            margin: 25px auto;
+        }
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(214, 51, 108, 0.4);
+        }
+
+        /* Decoraciones de Fondo (Flores y Corazones Animados) */
+        .decorations {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .flower, .heart {
+            position: absolute;
+            animation: fall 10s linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Animación de entrada de la carta */
+        .card { animation: slideUp 0.8s ease-out; }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="decorations">
+        <!-- Flores y corazones se generarán por JavaScript -->
+    </div>
+    
+    <div class="card">
+        <h1>Alex ❤️ Yanith</h1>
+        <p class="subtitle">Nuestra historia de amor</p>
+        
+        <p>"1512 días creando recuerdos, sonrisas y momentos juntos ❤️"</p>
+        
+        <p>Yanith, desde que llegaste a mi vida has llenado mis días de alegría, amor y momentos inolvidables. Gracias por cada sonrisa, cada abrazo y cada instante compartido. Te amo ❤️</p>
+
+        <div class="gallery">
+            <div class="gallery-item">Foto 1<br>(Próximamente)</div>
+            <div class="gallery-item">Foto 2<br>(Próximamente)</div>
+            <div class="gallery-item">Foto 3<br>(Próximamente)</div>
+            <div class="gallery-item">Foto 4<br>(Próximamente)</div>
+        </div>
+
+        <button onclick="showMessage()">Presiona aquí ❤️</button>
+    </div>
+
+    <script>
+        // JavaScript Unificado
+
+        // 1. Botón de Mensaje Especial (Funcional)
+        function showMessage() {
+            alert("¡Te amo más que a nada en el mundo, Yanith! Eres el amor de mi vida. ❤️🌹");
+        }
+
+        // 2. Flores y Corazones Animados
+        const decorContainer = document.querySelector('.decorations');
+        const symbols = ['🌹', '🌷', '❤️', '💖', '🌸'];
+
+        function createDecoration() {
+            const dec = document.createElement('div');
+            dec.classList.add(Math.random() > 0.5 ? 'flower' : 'heart');
+            dec.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            dec.style.left = Math.random() * 100 + 'vw';
+            dec.style.animationDuration = Math.random() * 5 + 5 + 's';
+            decorContainer.appendChild(dec);
+
+            // Eliminar elemento después de la animación para no saturar
+            setTimeout(() => { dec.remove(); }, 10000);
+        }
+        setInterval(createDecoration, 300); // Crea uno nuevo cada 300ms
+
+    </script>
+</body>
+</html>
